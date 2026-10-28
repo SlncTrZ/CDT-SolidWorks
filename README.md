@@ -60,6 +60,31 @@ as specified in the [runtime guide](docs/TOOL_GUIDE.md#launch).
 Missing configuration fails closed; no configured file roots means CAD path
 operations remain disabled. Native calls require a ready Windows STA/COM session.
 
+## On-Demand Workstation Execution (PC 171)
+
+Theo quy định kiến trúc CDT, máy trạm PC 171 **không tự ý khởi động dịch vụ chạy ngầm**. Khi AI Agent cần thao tác với SolidWorks (part, assembly, drawing, sheet metal, weldment), Agent sẽ tự khởi động dịch vụ bằng script được cung cấp sẵn:
+
+- **Windows Batch Script (CMD / PowerShell):**
+  ```cmd
+  scripts\start_service.bat [PORT]
+  :: Mặc định: PORT=8815
+  scripts\start_service.bat 8815
+  ```
+
+- **Bash Shell Script (Git Bash / WSL / Remote SSH):**
+  ```bash
+  ./scripts/start_service.sh [PORT]
+  # Chạy HTTP trên cổng 8815:
+  ./scripts/start_service.sh 8815
+  ```
+
+Kích hoạt từ xa qua SSH từ AI Agent:
+```bash
+ssh truon@192.168.1.171 "bash /mnt/pc-dev/CDT/CDT-SolidWorks/scripts/start_service.sh 8815"
+```
+
+*Lưu ý:* Yêu cầu phiên làm việc tương tác Windows STA/COM (người dùng đã đăng nhập vào Windows desktop). Tự động thiết lập secret và token phát sinh ngẫu nhiên hoặc token nội bộ an toàn.
+
 ## Use safely
 
 Call `help`, `system_status`, `system_capabilities` and `application_probe`
