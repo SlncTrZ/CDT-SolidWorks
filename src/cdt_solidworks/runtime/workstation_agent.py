@@ -18,12 +18,16 @@ serializable port lifecycle/identity ops in ``ALLOWED_OPS`` dispatch.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import signal
+import sys
 import threading
 import time
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 from uuid import uuid4
@@ -362,3 +366,92 @@ class WorkstationSolidWorksRuntimeAgent:
             server.server_close()
         if thread is not None:
             thread.join(timeout=5.0)
+
+
+def parse_agent_args(argv: list[str] | None = None) -> argparse.Namespace:
+    # Parse workstation-agent CLI args (no COM touched).
+    parser = argparse.ArgumentParser(
+        prog="cdt-solidworks-agent",
+        description="CDT-SolidWorks workstation runtime agent (W2 split-process path).",
+    )
+    parser.add_argument("--host", default="127.0.0.1", help="loopback bind host (default 127.0.0.1)")
+    parser.add_argument("--port", type=int, required=True, help="agent listen port")
+    parser.add_argument("--token", default=None, help="bearer token (prefer --token-file)")
+    parser.add_argument("--token-file", default=None, help="file holding the bearer token")
+    parser.add_argument(
+        "--allow-remote-bind",
+        action="store_true",
+        help="allow a non-loopback bind (split-host without a tunnel; not recommended)",
+    )
+    args = parser.parse_args(argv)
+    if not 1 <= args.port <= 65535:
+        parser.error("--port must be between 1 and 65535")
+    return args
+
+
+def _resolve_agent_token(args: argparse.Namespace) -> str:
+    if args.token_file:
+        return Path(args.token_file).read_text(encoding="utf-8").strip()
+    if args.token:
+        return str(args.token).strip()
+    return os.environ.get("CDT_SOLIDWORKS_AGENT_TOKEN", "").strip()
+
+
+def main(argv: list[str] | None = None) -> int:
+    # Start the workstation agent and serve until SIGINT/SIGTERM.
+    args = parse_agent_args(argv)
+    token = _resolve_agent_token(args)
+    if not token:
+        print(
+            "cdt-solidworks-agent: a bearer token is required "
+            "(--token-file, --token, or CDT_SOLIDWORKS_AGENT_TOKEN)",
+            file=sys.stderr,
+        )
+        return 2
+    # Local imports: COM/session construction is Windows-only.
+    from cdt_solidworks.native.session import SolidWorksSession
+    from cdt_solidworks.runtime.local_adapter import LocalSessionAdapter
+
+    session = SolidWorksSession()
+    adapter = LocalSessionAdapter(session)
+    agent = WorkstationSolidWorksRuntimeAgent(
+        adapter,
+        WorkstationAgentConfig(
+            host=args.host,
+            port=args.port,
+            auth_token=token,
+            allow_remote_bind=args.allow_remote_bind,
+        ),
+    )
+    base_url = agent.start()
+    print(
+        f"cdt-solidworks-agent: listening on {base_url} (generation {agent.generation})",
+        flush=True,
+    )
+    stop = threading.Event()
+
+    def _request_stop(signum: int, frame: Any) -> None:
+        stop.set()
+
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        try:
+            signal.signal(sig, _request_stop)
+        except (ValueError, OSError, RuntimeError):
+            pass  # best-effort: scheduled-task termination still ends the process
+    try:
+        stop.wait()
+    finally:
+        agent.stop()
+        try:
+            session.disconnect(timeout=5.0)
+        except Exception:
+            pass
+        try:
+            session.close_dispatcher(timeout=5.0)
+        except Exception:
+            pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

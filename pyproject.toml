@@ -35,6 +35,7 @@ Issues = "https://github.com/SlncTrZ/CDT-SolidWorks/issues"
 
 [project.scripts]
 cdt-solidworks = "cdt_solidworks.cli:main"
+cdt-solidworks-agent = "cdt_solidworks.runtime.workstation_agent:main"
 
 [project.optional-dependencies]
 test = [
