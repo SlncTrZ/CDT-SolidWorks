@@ -49,3 +49,7 @@ _private/
 build/
 dist/
 *.egg-info/
+
+# Local virtualenv / lint cache (also covered by nested ignores; belt and braces)
+/.venv/
+/.ruff_cache/

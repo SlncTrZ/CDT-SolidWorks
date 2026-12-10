@@ -5,6 +5,9 @@
 - Fix `python -m cdt_solidworks.cli` dead start path: add the missing `__main__` guard (both start scripts call this entrypoint) + regression test.
 - Lint: ruff gate in CI (`E9` + `F` only); fix 11 findings (unused imports, dead assignment).
 - Coverage: `--cov` gate at 70% in CI (Linux job; measured 71% on Linux).
+- Deps: lock drift fix, cryptography 50.0.1 -> 50.0.2 (both platforms).
+- Docs: add CONTRIBUTING.md and SECURITY.md; ignore `/.venv/` and `/.ruff_cache/` at repo root.
+- CI: remove dead one-time `baseline-cleanup.yml` workflow (its trigger condition can no longer fire).
 
 ## [0.1.3] — 2026-12-10
 
