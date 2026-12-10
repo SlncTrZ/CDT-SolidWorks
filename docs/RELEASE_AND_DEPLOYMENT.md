@@ -1,8 +1,8 @@
 # CDT-SolidWorks — Release and deployment
 
-**CDT package:** `0.1.3` · tag `v.0.1.3` · **separate** API contract `0.1.0`. The exact-tag provider currently advertises **150 MCP tools**. Native acceptance targets **SOLIDWORKS 2024 SP0.1 on Windows** with the required STA/COM session.
+**CDT package:** `0.1.4` · tag `v.0.1.4` · **separate** API contract `0.1.0`. The exact-tag provider currently advertises **150 MCP tools**. Native acceptance targets **SOLIDWORKS 2024 SP0.1 on Windows** with the required STA/COM session.
 
-[GitHub release](https://github.com/SlncTrZ/CDT-SolidWorks/releases) availability alone does not prove that a native COM deployment is installed or working. Tag `v.0.1.3` exists, but no GitHub Release object exists for it yet (the publish run failed when the tag push raced CI); creating the Release object is a separate release decision.
+[GitHub release](https://github.com/SlncTrZ/CDT-SolidWorks/releases) availability alone does not prove that a native COM deployment is installed or working. Tag `v.0.1.3` exists; its GitHub Release object was created 2026-12-10 alongside the 0.1.4 release (the original publish run failed when the tag push raced CI).
 
 ## Install and connect
 
@@ -12,7 +12,7 @@
 
 ## Managed `.227` deployment
 
-The managed service is `cdt-solidworks.service`, running an immutable wheel built from an exact release tag (current release tag `v.0.1.3`; the GitHub Release object for it is still pending) and serving authenticated Streamable HTTP at `http://127.0.0.1:8815/mcp`. The `.227` install currently runs the `v.0.1.2` wheel (commit `aa7ec07`); the `v.0.1.3` wheel is staged for redeploy. Live Gateway routing is OFF since 2026-12-10 10:38 (gateway de-registration only; no provider processes were stopped) — the earlier Gateway-adapter acceptance (149 tools, zero normalized drift) was recorded before the shutdown and is not current state. Service health is separate from native SOLIDWORKS session availability.
+The managed service is `cdt-solidworks.service`, running an immutable wheel built from an exact release tag (current release tag `v.0.1.4`; the GitHub Release object for `v.0.1.3` was created 2026-12-10) and serving authenticated Streamable HTTP at `http://127.0.0.1:8815/mcp`. The `.227` install currently runs the `v.0.1.2` wheel (commit `aa7ec07`); the `v.0.1.3` wheel is staged for redeploy. Live Gateway routing is OFF since 2026-12-10 10:38 (gateway de-registration only; no provider processes were stopped) — the earlier Gateway-adapter acceptance (149 tools, zero normalized drift) was recorded before the shutdown and is not current state. Service health is separate from native SOLIDWORKS session availability.
 
 ## Upgrade and rollback
 

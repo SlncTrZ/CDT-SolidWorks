@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cdt-solidworks"
-version = "0.1.3"
+version = "0.1.4"
 description = "CDT SolidWorks MCP provider"
 readme = "README.md"
 license = { text = "MIT" }

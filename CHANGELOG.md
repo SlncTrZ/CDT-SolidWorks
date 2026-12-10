@@ -1,11 +1,11 @@
 # Changelog — CDT-SolidWorks
 
-## [Unreleased]
+## [0.1.4] — 2026-12-10
 
 - P4 discovery tool: new read-only `system_tool_catalog` tool lists and searches the served catalog (150 tools) with `query` / `domain` / `read_only` / `limit` filters; the tiered workflow in the tool guide now starts from it. Tool count is 149 → 150 and read-only tools 39 → 40.
 - TDQS Phase 2 (SolidWorks): every tool description gains a `Side-effects:` statement and a correct `readOnlyHint` annotation; template-fallback parameter descriptions are replaced with substantive per-tool descriptions (618/618, 0 placeholders/duplicates); the 5 near-duplicate tool clusters gain `Disambiguation:` contrast lines; the tiered discover → probe → read → mutate workflow and the `help` / `export_document` / `import_document` naming exceptions are documented in the tool guide.
 - Docs: README quickstart no longer uses `uvx` (the package is not on PyPI — install from source, then run the `cdt-solidworks` console script); `RELEASE_AND_DEPLOYMENT.md` corrects the live Gateway routing claim (live OFF since 2026-12-10) and records that the `v.0.1.3` GitHub Release object is still pending (tag exists).
-- Release decision items (not done here): create the GitHub Release object for tag `v.0.1.3`; decide whether to publish the package to PyPI; the discovery/catalog tool for the tool-count pillar is built in this change (see the `system_tool_catalog` entry above).
+- Release: the GitHub Release object for tag `v.0.1.3` is created alongside this release; deciding whether to publish the package to PyPI is still open.
 
 - Fix `python -m cdt_solidworks.cli` dead start path: add the missing `__main__` guard (both start scripts call this entrypoint) + regression test.
 - Lint: ruff gate in CI (`E9` + `F` only); fix 11 findings (unused imports, dead assignment).
