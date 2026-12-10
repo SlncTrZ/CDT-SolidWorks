@@ -119,15 +119,15 @@ def _ast_census():
     return tools
 
 
-def test_tool_count_is_149() -> None:
-    assert len(_registered_tools()) == 149
+def test_tool_count_is_150() -> None:
+    assert len(_registered_tools()) == 150
 
 
 def test_every_tool_has_side_effects_disambiguation_and_annotation() -> None:
     tools = _registered_tools()
-    assert len(tools) == 149
+    assert len(tools) == 150
     assert set(tools) == set(TOOL_SIDE_EFFECTS) == set(TOOL_DISAMBIGUATION)
-    assert len(READ_ONLY_TOOLS) == 39
+    assert len(READ_ONLY_TOOLS) == 40
     for name, tool in sorted(tools.items()):
         assert "\nSide-effects:" in tool.description, name
         assert "\nDisambiguation:" in tool.description, name
@@ -150,17 +150,17 @@ def test_param_descriptions_substantive_unique_and_complete() -> None:
             assert desc == TOOL_PARAM_DESCRIPTIONS[(name, param)], (name, param)
             assert desc not in seen, (name, param, seen.get(desc))
             seen[desc] = (name, param)
-    assert total == 618
-    assert len(seen) == 618
+    assert total == 622
+    assert len(seen) == 622
 
 
 def test_metadata_tables_match_ast_census() -> None:
     census = _ast_census()
-    assert len(census) == 149
+    assert len(census) == 150
     assert set(census) == set(TOOL_SIDE_EFFECTS) == set(TOOL_DISAMBIGUATION)
     assert READ_ONLY_TOOLS <= set(census)
     census_params = {(tool, param) for tool, params in census.items() for param in params}
-    assert len(census_params) == 618
+    assert len(census_params) == 622
     assert set(TOOL_PARAM_DESCRIPTIONS) == census_params
 
 

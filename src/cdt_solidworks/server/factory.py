@@ -6,6 +6,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
+from typing import Any
 from urllib.parse import urlparse
 
 from mcp.server import MCPServer
@@ -32,6 +33,7 @@ from cdt_solidworks.platform.models import (
     SystemStatus,
 )
 from cdt_solidworks.platform.observability import SafeObserver
+from cdt_solidworks.platform.tool_catalog import build_tool_catalog
 from cdt_solidworks.server.validation import (
     _TOOL_ARGUMENTS,
     seal_tool_input_schemas,
@@ -175,6 +177,41 @@ def build_server(
         result = build_system_capabilities(current_context())
         observer.record(
             tool_name="system_capabilities",
+            outcome="success",
+            provider_latency_ms=(perf_counter() - started) * 1000,
+            dependency_latency_ms=None,
+        )
+        return result
+
+    @server.tool(
+        name="system_tool_catalog",
+        description="List and search the served MCP tools with query, domain, and read-only filtering.",
+    )
+    def system_tool_catalog_tool(
+        query: str | None = None,
+        domain: str | None = None,
+        read_only: bool | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        started = perf_counter()
+        try:
+            result = build_tool_catalog(
+                server._tool_manager.list_tools(),
+                query=query,
+                domain=domain,
+                read_only=read_only,
+                limit=limit,
+            )
+        except Exception:
+            observer.record(
+                tool_name="system_tool_catalog",
+                outcome="failure",
+                provider_latency_ms=(perf_counter() - started) * 1000,
+                dependency_latency_ms=None,
+            )
+            raise
+        observer.record(
+            tool_name="system_tool_catalog",
             outcome="success",
             provider_latency_ms=(perf_counter() - started) * 1000,
             dependency_latency_ms=None,

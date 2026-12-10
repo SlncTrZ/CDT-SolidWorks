@@ -12,17 +12,17 @@ Native Windows qualification from SSH/service sessions uses `scripts/run_native_
 - `system_status` — provider/backend dependency state.
 - `system_observability` — bounded provider telemetry (counts, latency, operation ID and failure class) without request payloads or credentials.
 - `system_capabilities` — separates `implemented` from currently `available`.
+- `system_tool_catalog` — searchable catalog of all 150 served tools; filter by `query` substring over names and descriptions, `domain` prefix (for example `part`, `sketch`, `drawing`), `read_only`, and cap the list with `limit`.
 
 ## Tiered workflow (discover → probe → read → mutate)
 
-No separate discovery/catalog tool is provided; use this tiered sequence
-instead. That caps the tool-count pillar at 4.0 — reaching 5.0 would need a
-discovery tool, which is a separate decision, not built here.
-
-1. Discover — call `help` for the provider contract and fingerprint, then
-   `system_capabilities` for the implemented-vs-available capability map, and
-   use this guide as the catalog of all 149 tools. Pick the smallest tool
-   whose description matches the task and read its `Side-effects:` and
+1. Discover — call `system_tool_catalog` to search the served catalog of all
+   150 tools (`query` substring over tool names and descriptions, `domain`
+   prefix such as `part` or `sketch`, `read_only` true for read-only tools or
+   false for mutating tools, `limit` to cap the list), then call `help` for
+   the provider contract and fingerprint and `system_capabilities` for the
+   implemented-vs-available capability map. Pick the smallest tool whose
+   description matches the task and read its `Side-effects:` and
    `Disambiguation:` lines before calling it.
 2. Probe — call `system_status` and `application_probe` to confirm the
    provider and the SOLIDWORKS session are available. Do not start native

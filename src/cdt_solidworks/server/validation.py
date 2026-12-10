@@ -16,6 +16,7 @@ _TOOL_ARGUMENTS: dict[str, frozenset[str]] = {
     "system_status": frozenset(),
     "system_observability": frozenset(),
     "system_capabilities": frozenset(),
+    "system_tool_catalog": frozenset({"query", "domain", "read_only", "limit"}),
     "application_probe": frozenset({"version"}),
     "application_connect": frozenset({"policy", "version", "visible"}),
     "application_disconnect": frozenset(),

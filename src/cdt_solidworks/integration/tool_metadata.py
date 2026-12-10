@@ -1,7 +1,9 @@
 """Explicit per-tool TDQS metadata for the SolidWorks provider.
 
 Generated 2026-12-10 from the AST census of the 149 registered tools
-(618 parameters) for the TDQS Phase 2 fix. Every entry is explicit data:
+(618 parameters) for the TDQS Phase 2 fix; extended 2026-12-10 with the
+P4 discovery tool ``system_tool_catalog`` (150 tools, 622 parameters).
+Every entry is explicit data:
 there is no runtime template fallback for the tools listed here, so a
 re-count of the served schema reads exactly what is written below.
 
@@ -53,6 +55,7 @@ READ_ONLY_TOOLS: frozenset[str] = frozenset({
     "system_capabilities",
     "system_observability",
     "system_status",
+    "system_tool_catalog",
     "toolbox_catalog_query",
     "toolbox_component_properties",
     "toolbox_probe",
@@ -202,6 +205,7 @@ TOOL_SIDE_EFFECTS: dict[str, str] = {
     "system_capabilities": "Side-effects: None. Read-only; reports implemented vs currently available capabilities.",
     "system_observability": "Side-effects: None. Read-only; reports bounded provider telemetry.",
     "system_status": "Side-effects: None. Read-only; reports provider and dependency availability.",
+    "system_tool_catalog": "Side-effects: None. Read-only; lists the served tool catalog without calling any tool or changing state.",
     "toolbox_catalog_query": "Side-effects: None. Read-only; returns bounded Toolbox catalog entries.",
     "toolbox_component_insert": "Side-effects: Creates a project-safe Toolbox component copy and inserts it into the addressed assembly.",
     "toolbox_component_properties": "Side-effects: None. Read-only; returns configuration-specific Toolbox/BOM properties.",
@@ -356,6 +360,7 @@ TOOL_DISAMBIGUATION: dict[str, str] = {
     "system_capabilities": "Disambiguation: Use system_capabilities only to report implemented and currently available capabilities as separate facts; no other tool performs this exact operation.",
     "system_observability": "Disambiguation: Use system_observability only to report bounded provider telemetry without request payloads or credentials; no other tool performs this exact operation.",
     "system_status": "Disambiguation: Use system_status only to report provider and dependency availability without inferring native readiness; no other tool performs this exact operation.",
+    "system_tool_catalog": "Disambiguation: Use system_tool_catalog only to discover, search, and list tools before calling one; it never executes a tool -- call the listed tool itself to act.",
     "toolbox_catalog_query": "Disambiguation: Use toolbox_catalog_query only to bounded Toolbox query by standard, family, and size/configuration; no other tool performs this exact operation.",
     "toolbox_component_insert": "Disambiguation: Use toolbox_component_insert only to create a project-safe Toolbox component copy and insert it into an assembly with explicit configuration/placement; no other tool performs this exact operation.",
     "toolbox_component_properties": "Disambiguation: Use toolbox_component_properties only to read bounded configuration-specific Toolbox/BOM properties from a project component; no other tool performs this exact operation.",
@@ -930,6 +935,10 @@ TOOL_PARAM_DESCRIPTIONS: dict[tuple[str, str], str] = {
     ("surface_thicken", "side"): "Side that surface_thicken thickens the surface body toward.",
     ("surface_thicken", "surface_body_name"): "Name of the surface body that surface_thicken thickens or inspects.",
     ("surface_thicken", "thickness_mm"): "Thickness in millimeters that surface_thicken applies.",
+    ("system_tool_catalog", "domain"): "Tool-name domain prefix that system_tool_catalog filters by, such as part, sketch, drawing, or system.",
+    ("system_tool_catalog", "limit"): "Maximum number of catalog entries that system_tool_catalog returns, from 1 up to the catalog size.",
+    ("system_tool_catalog", "query"): "Case-insensitive substring that system_tool_catalog matches against tool names and descriptions.",
+    ("system_tool_catalog", "read_only"): "Read-only filter that system_tool_catalog applies: true lists only read-only tools, false only mutating tools, omitted lists both.",
     ("toolbox_catalog_query", "family"): "Toolbox family that toolbox_catalog_query queries or resolves within the given standard.",
     ("toolbox_catalog_query", "limit"): "Maximum number of items that toolbox_catalog_query returns.",
     ("toolbox_catalog_query", "size"): "Toolbox size/configuration selector that toolbox_catalog_query uses within the given standard and family.",
