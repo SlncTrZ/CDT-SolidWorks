@@ -1,6 +1,6 @@
 # CDT-SolidWorks Provider
 
-Stable CDT package `0.1.3` / tag `v.0.1.3` retains independent contract `0.1.0`. See [Release & deployment](https://github.com/SlncTrZ/CDT-SolidWorks/blob/main/docs/RELEASE_AND_DEPLOYMENT.md) before upgrading or switching the running Gateway registration; the supported Windows SOLIDWORKS build and auth must be checked independently.
+Stable CDT package `0.1.3` / tag `v.0.1.3` retains independent contract `0.1.0`. See [Release & deployment](https://github.com/SlncTrZ/CDT-SolidWorks/blob/main/docs/RELEASE_AND_DEPLOYMENT.md) before upgrading or redeploying; the supported Windows SOLIDWORKS build and auth must be checked independently.
 
 The provider exposes a capability-honest SOLIDWORKS COM surface. Native CAD primitives are advertised only when they have a bounded implementation path, rebuild/read-back checks, and Windows SOLIDWORKS acceptance evidence.
 
@@ -12,6 +12,38 @@ Native Windows qualification from SSH/service sessions uses `scripts/run_native_
 - `system_status` — provider/backend dependency state.
 - `system_observability` — bounded provider telemetry (counts, latency, operation ID and failure class) without request payloads or credentials.
 - `system_capabilities` — separates `implemented` from currently `available`.
+
+## Tiered workflow (discover → probe → read → mutate)
+
+No separate discovery/catalog tool is provided; use this tiered sequence
+instead. That caps the tool-count pillar at 4.0 — reaching 5.0 would need a
+discovery tool, which is a separate decision, not built here.
+
+1. Discover — call `help` for the provider contract and fingerprint, then
+   `system_capabilities` for the implemented-vs-available capability map, and
+   use this guide as the catalog of all 149 tools. Pick the smallest tool
+   whose description matches the task and read its `Side-effects:` and
+   `Disambiguation:` lines before calling it.
+2. Probe — call `system_status` and `application_probe` to confirm the
+   provider and the SOLIDWORKS session are available. Do not start native
+   work when either reports unavailable.
+3. Read — use the read-only tools (`readOnlyHint` true: query/list/get/
+   inspect/probe/evaluate tools) to establish explicit document identity,
+   revision (`expected_revision`), and current state before any mutation.
+4. Mutate — call exactly one mutating tool for the change, verify rebuild /
+   read-back in its result, reconcile (`document_reconcile` /
+   `*_reconcile`) before any dependent write when a call is uncertain, and
+   call `document_save` to persist where the tool states it.
+
+## Naming exceptions
+
+Tool names follow `<domain>_<action>[_<target>]` except for three documented
+exceptions, which keep their established names:
+
+- `help` — single-segment platform tool; the provider contract/fingerprint query.
+- `export_document` / `import_document` — verb-first `<action>_<target>`;
+  the document-exchange pair, named against the `document_*` family
+  (`document_open`, `document_save`) for readability.
 
 ## Application tools
 

@@ -19,14 +19,15 @@ use the granular runtime capability map rather than inferring full suite coverag
 
 ## Quickstart / MCP Client Configuration
 
+The package is not published to PyPI: install it from a source checkout first (`python -m pip install .`, see Install and start below), then point the client at the installed `cdt-solidworks` console script.
+
 ### Claude Desktop (`claude_desktop_config.json`)
 
 ```json
 {
   "mcpServers": {
     "cdt-solidworks": {
-      "command": "uvx",
-      "args": ["cdt-solidworks"],
+      "command": "cdt-solidworks",
       "env": {
         "CDT_SOLIDWORKS_BEARER_TOKEN": "<deployment-bearer-token>",
         "CDT_SOLIDWORKS_AUTH_ISSUER_URL": "http://127.0.0.1:8815",
@@ -45,8 +46,7 @@ use the granular runtime capability map rather than inferring full suite coverag
 {
   "mcpServers": {
     "cdt-solidworks": {
-      "command": "uvx",
-      "args": ["cdt-solidworks"],
+      "command": "cdt-solidworks",
       "env": {
         "CDT_SOLIDWORKS_BEARER_TOKEN": "<deployment-bearer-token>",
         "CDT_SOLIDWORKS_AUTH_ISSUER_URL": "http://127.0.0.1:8815",

@@ -1093,6 +1093,26 @@ _PARAM_NAME_DESCRIPTIONS: dict[str, str] = {
 
 
 def _enrich_tool_parameters(server: Any) -> None:
+    """Apply explicit TDQS metadata to every registered tool.
+
+    Each tool description gains ``Side-effects:`` and ``Disambiguation:``
+    lines, each parameter gains its per-tool description, and each tool
+    gains a ``readOnlyHint`` annotation that is True exactly for the
+    read-only tools in ``tool_metadata.READ_ONLY_TOOLS``. Values come from
+    ``tool_metadata``; ``_PARAM_NAME_DESCRIPTIONS`` remains only as a
+    fallback for tools/parameters added after that table, and
+    ``tests/integration/test_tdqs_metadata.py`` fails if any registered
+    tool is missing from the tables.
+    """
+    from mcp.types import ToolAnnotations
+
+    from .tool_metadata import (
+        READ_ONLY_TOOLS,
+        TOOL_DISAMBIGUATION,
+        TOOL_PARAM_DESCRIPTIONS,
+        TOOL_SIDE_EFFECTS,
+    )
+
     tool_manager = getattr(server, "_tool_manager", None)
     if tool_manager is None:
         return
@@ -1100,8 +1120,32 @@ def _enrich_tool_parameters(server: Any) -> None:
     for tool in tools.values():
         props = tool.parameters.get("properties", {})
         for p_name, p_schema in props.items():
-            if "description" not in p_schema or not p_schema["description"]:
-                p_schema["description"] = _PARAM_NAME_DESCRIPTIONS.get(
-                    p_name, f"{p_name.replace('_', ' ').capitalize()} parameter for {tool.name}"
+            description = TOOL_PARAM_DESCRIPTIONS.get((tool.name, p_name))
+            if description is None:
+                description = _PARAM_NAME_DESCRIPTIONS.get(
+                    p_name,
+                    f"{p_name.replace('_', ' ').capitalize()} parameter for {tool.name}",
                 )
+            p_schema["description"] = description
+        description = tool.description or ""
+        if "Side-effects:" not in description:
+            side_effects = TOOL_SIDE_EFFECTS.get(tool.name)
+            if side_effects is None:
+                if tool.name in READ_ONLY_TOOLS:
+                    side_effects = "Side-effects: None. Read-only."
+                else:
+                    side_effects = (
+                        "Side-effects: Modifies the addressed SOLIDWORKS document "
+                        "or application state; verify read-back after the call."
+                    )
+            description = f"{description.rstrip()}\n{side_effects}"
+        if "Disambiguation:" not in description:
+            disambiguation = TOOL_DISAMBIGUATION.get(
+                tool.name,
+                f"Disambiguation: Use {tool.name} only for its described purpose; "
+                "no other tool performs this exact operation.",
+            )
+            description = f"{description}\n{disambiguation}"
+        tool.description = description
+        tool.annotations = ToolAnnotations(readOnlyHint=tool.name in READ_ONLY_TOOLS)
 
