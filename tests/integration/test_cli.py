@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -268,3 +271,29 @@ def test_main_remote_mode_builds_remote_session_and_skips_dispatcher_close(monke
     assert runtime_kwargs["session"] is remote
     assert ("close_dispatcher", 5.0) not in events
     assert events[-2:] == [("uvicorn", ("127.0.0.1", 8000)), ("disconnect", 30.0)]
+
+
+def test_module_entrypoint_executes_main_and_fails_closed_without_auth() -> None:
+    """python -m cdt_solidworks.cli must run main(), not exit silently on import.
+
+    Regression test for the dead -m start path: both start scripts invoke
+    python -m cdt_solidworks.cli, which used to import and exit 0 without
+    serving. With no auth env configured, main() must fail closed instead.
+    """
+    repo_root = Path(__file__).resolve().parents[2]
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith("CDT_SOLIDWORKS_")
+    }
+    env["PYTHONPATH"] = str(repo_root / "src")
+    result = subprocess.run(
+        [sys.executable, "-m", "cdt_solidworks.cli"],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=repo_root,
+        timeout=60,
+    )
+    assert result.returncode != 0
+    assert "Network authentication is incomplete" in result.stderr

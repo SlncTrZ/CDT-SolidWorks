@@ -176,3 +176,8 @@ def main() -> None:
         raise
     finally:
         _shutdown_runtime(runtime, suppress_errors=failed)
+
+
+if __name__ == "__main__":
+    main()
+
