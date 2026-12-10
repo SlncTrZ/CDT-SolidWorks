@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path, PureWindowsPath
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 from cdt_solidworks.native.models import NativeCallState
 
@@ -11,7 +11,6 @@ from .domain import (
     ArtifactInspection,
     ExportFormat,
     ExportRequest,
-    ImportFormat,
     ImportPostconditionError,
     ImportRequest,
     ImportSnapshot,

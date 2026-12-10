@@ -374,7 +374,6 @@ class IntegratedProviderRuntime:
         dependency = self.solidworks_dependency_state()
         available = dependency.available
         reason = dependency.reason
-        version = dependency.version
         integrated_reason = None if available else reason
         deferred_reason = "native_adapter_not_integrated"
         partial_reason = "partial_native_support"

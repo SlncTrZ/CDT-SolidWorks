@@ -10,7 +10,7 @@ import pytest
 
 from cdt_solidworks.document.models import DocumentContext, DocumentType
 from cdt_solidworks.evaluation.domain import BoundingBox, GeometrySanity
-from cdt_solidworks.native.models import NativeCallResult, NativeCallState
+from cdt_solidworks.native.models import NativeCallResult
 from cdt_solidworks.reconstruction.native_ports import (
     NativeStepPartPort,
     NativeStepTopologyPort,

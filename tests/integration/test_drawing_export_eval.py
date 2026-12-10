@@ -24,7 +24,6 @@ from cdt_solidworks.export.domain import (
     ArtifactInspection,
     ExportFormat,
     ExportPostconditionError,
-    ImportFormat,
     ImportSnapshot,
 )
 from cdt_solidworks.integration.drawing_export_eval import (

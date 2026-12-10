@@ -57,3 +57,16 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 asyncio_mode = "auto"
 addopts = "-ra --import-mode=importlib"
+
+[tool.ruff]
+# Minimal gate (E9 syntax errors + F pyflakes). The wider default set
+# currently reports 700+ findings (unsorted imports, blind except,
+# missing shebangs on executable test files, ...); widen the select only
+# after those are fixed, never by silently ignoring them here.
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.coverage.run]
+source = ["cdt_solidworks"]

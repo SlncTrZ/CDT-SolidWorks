@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-import uuid
 from typing import Any, Iterable
 
-from cdt_solidworks.native.errors import NativeRuntimeError, failure_from_exception
+from cdt_solidworks.native.errors import NativeRuntimeError
 from cdt_solidworks.native.models import NativeCallResult
 
 from cdt_solidworks.body.native import BodyNativeAdapter

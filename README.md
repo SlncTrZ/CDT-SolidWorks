@@ -26,7 +26,14 @@ use the granular runtime capability map rather than inferring full suite coverag
   "mcpServers": {
     "cdt-solidworks": {
       "command": "uvx",
-      "args": ["cdt-solidworks"]
+      "args": ["cdt-solidworks"],
+      "env": {
+        "CDT_SOLIDWORKS_BEARER_TOKEN": "<deployment-bearer-token>",
+        "CDT_SOLIDWORKS_AUTH_ISSUER_URL": "http://127.0.0.1:8815",
+        "CDT_SOLIDWORKS_RESOURCE_URL": "http://127.0.0.1:8815/mcp",
+        "CDT_SOLIDWORKS_TOPOLOGY_REFERENCE_SECRET": "<deployment-topology-secret>",
+        "CDT_SOLIDWORKS_ALLOWED_ROOTS": "<allowed-roots>"
+      }
     }
   }
 }
@@ -39,11 +46,20 @@ use the granular runtime capability map rather than inferring full suite coverag
   "mcpServers": {
     "cdt-solidworks": {
       "command": "uvx",
-      "args": ["cdt-solidworks"]
+      "args": ["cdt-solidworks"],
+      "env": {
+        "CDT_SOLIDWORKS_BEARER_TOKEN": "<deployment-bearer-token>",
+        "CDT_SOLIDWORKS_AUTH_ISSUER_URL": "http://127.0.0.1:8815",
+        "CDT_SOLIDWORKS_RESOURCE_URL": "http://127.0.0.1:8815/mcp",
+        "CDT_SOLIDWORKS_TOPOLOGY_REFERENCE_SECRET": "<deployment-topology-secret>",
+        "CDT_SOLIDWORKS_ALLOWED_ROOTS": "<allowed-roots>"
+      }
     }
   }
 }
 ```
+
+Authentication is mandatory: without a bearer token, issuer/resource URLs, topology-reference secret and allowed file roots the provider fails closed at startup. Set them in the `env` block above (or in the deployment environment) before starting, replacing every `<...>` placeholder with deployment-managed values.
 
 ---
 
@@ -78,12 +94,12 @@ Theo quy định kiến trúc CDT, máy trạm PC 171 **không tự ý khởi đ
   ./scripts/start_service.sh 8815
   ```
 
-Kích hoạt từ xa qua SSH từ AI Agent:
+Kích hoạt từ xa qua SSH từ AI Agent (thay user/IP/đường dẫn repo bằng giá trị của máy trạm):
 ```bash
-ssh truon@192.168.1.171 "bash /mnt/pc-dev/CDT/CDT-SolidWorks/scripts/start_service.sh 8815"
+ssh <user>@<workstation-ip> "bash <repo-path>/scripts/start_service.sh 8815"
 ```
 
-*Lưu ý:* Yêu cầu phiên làm việc tương tác Windows STA/COM (người dùng đã đăng nhập vào Windows desktop). Tự động thiết lập secret và token phát sinh ngẫu nhiên hoặc token nội bộ an toàn.
+*Lưu ý:* Yêu cầu phiên làm việc tương tác Windows STA/COM (người dùng đã đăng nhập vào Windows desktop). Script dùng giá trị mặc định cố định cho secret và token khi môi trường không cung cấp (giữ nguyên qua mỗi lần restart nên token gateway đã đăng ký không bị gãy); với deployment thật, hãy cấp `CDT_SOLIDWORKS_TOPOLOGY_REFERENCE_SECRET` và `SOLIDWORKS_MCP_TOKEN` từ secret do deployment quản lý, đừng dựa vào mặc định.
 
 ## Use safely
 

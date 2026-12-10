@@ -1,5 +1,11 @@
 # Changelog — CDT-SolidWorks
 
+## [Unreleased]
+
+- Fix `python -m cdt_solidworks.cli` dead start path: add the missing `__main__` guard (both start scripts call this entrypoint) + regression test.
+- Lint: ruff gate in CI (`E9` + `F` only); fix 11 findings (unused imports, dead assignment).
+- Coverage: `--cov` gate at 70% in CI (Linux job; measured 71% on Linux).
+
 ## [0.1.3] — 2026-12-10
 
 - Wire W2 remote runtime (commit aa7ec07): CLI/env remote mode (`CDT_SOLIDWORKS_RUNTIME_MODE=local|remote`, endpoint + token, fail-closed bootstrap pinning workstation session id and agent generation) and workstation agent entry point with `cdt-solidworks-agent` console script.
