@@ -1,6 +1,6 @@
 # CDT-SolidWorks — Release and deployment
 
-**CDT package:** `0.1.2` · tag `v.0.1.2` · **separate** API contract `0.1.0`. The exact-tag provider currently advertises **149 MCP tools**. Native acceptance targets **SOLIDWORKS 2024 SP0.1 on Windows** with the required STA/COM session.
+**CDT package:** `0.1.3` · tag `v.0.1.3` · **separate** API contract `0.1.0`. The exact-tag provider currently advertises **149 MCP tools**. Native acceptance targets **SOLIDWORKS 2024 SP0.1 on Windows** with the required STA/COM session.
 
 [GitHub release](https://github.com/SlncTrZ/CDT-SolidWorks/releases) availability alone does not prove that a native COM deployment is installed or working.
 
@@ -12,7 +12,7 @@
 
 ## Managed `.227` deployment
 
-The managed service is `cdt-solidworks.service`, running an immutable wheel built from exact tag `v.0.1.1` and serving authenticated Streamable HTTP at `http://127.0.0.1:8815/mcp`. Direct Gateway-adapter acceptance discovers 149 tools with zero normalized drift, and live Gateway routing is active over authenticated Streamable HTTP. Service health is separate from native SOLIDWORKS session availability.
+The managed service is `cdt-solidworks.service`, running an immutable wheel built from an exact release tag (current release `v.0.1.3`) and serving authenticated Streamable HTTP at `http://127.0.0.1:8815/mcp`. The `.227` install currently runs the `v.0.1.2` wheel (commit `aa7ec07`); the `v.0.1.3` wheel is staged for redeploy. Direct Gateway-adapter acceptance discovers 149 tools with zero normalized drift, and live Gateway routing is active over authenticated Streamable HTTP. Service health is separate from native SOLIDWORKS session availability.
 
 ## Upgrade and rollback
 

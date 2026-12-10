@@ -1,5 +1,10 @@
 # Changelog — CDT-SolidWorks
 
+## [0.1.3] — 2026-12-10
+
+- Wire W2 remote runtime (commit aa7ec07): CLI/env remote mode (`CDT_SOLIDWORKS_RUNTIME_MODE=local|remote`, endpoint + token, fail-closed bootstrap pinning workstation session id and agent generation) and workstation agent entry point with `cdt-solidworks-agent` console script.
+- API contract remains `0.1.0`; 149 tools unchanged. No native feature or tool registration was changed by this release.
+
 ## [0.1.2] — 2026-10-23
 
 - Add OSI-approved MIT License and update repository package metadata.

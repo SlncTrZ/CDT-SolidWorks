@@ -1,6 +1,6 @@
 # CDT-SolidWorks Provider
 
-Stable CDT package `0.1.1` / tag `v.0.1.1` retains independent contract `0.1.0`. See [Release & deployment](https://github.com/SlncTrZ/CDT-SolidWorks/blob/main/docs/RELEASE_AND_DEPLOYMENT.md) before upgrading or switching the running Gateway registration; the supported Windows SOLIDWORKS build and auth must be checked independently.
+Stable CDT package `0.1.3` / tag `v.0.1.3` retains independent contract `0.1.0`. See [Release & deployment](https://github.com/SlncTrZ/CDT-SolidWorks/blob/main/docs/RELEASE_AND_DEPLOYMENT.md) before upgrading or switching the running Gateway registration; the supported Windows SOLIDWORKS build and auth must be checked independently.
 
 The provider exposes a capability-honest SOLIDWORKS COM surface. Native CAD primitives are advertised only when they have a bounded implementation path, rebuild/read-back checks, and Windows SOLIDWORKS acceptance evidence.
 
